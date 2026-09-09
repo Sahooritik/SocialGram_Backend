@@ -30,7 +30,7 @@ export const login = async (req, res) => {
     if (!user) return res.status(401).json({ success: false, message: "Unauthorized" });
     const ok = await bcrypt.compare(password, user.password_hash);
     if (!ok) return res.status(401).json({ success: false, message: "Unauthorized" });
-    const token = jwt.sign({ userId: user._id.toString() }, process.env.JWT_SECRET || "letschat_secret", { expiresIn: "7d" });
+    const token = jwt.sign({ userId: user._id.toString() }, process.env.JWT_SECRET || "socialGram_secret", { expiresIn: "7d" });
     return res.json({ success: true, token, user });
   } catch {
     return res.status(500).json({ success: false, message: "Server error" });
